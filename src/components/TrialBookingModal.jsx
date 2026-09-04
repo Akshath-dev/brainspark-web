@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
-import { X, ArrowRight, ArrowLeft, Check } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, Check, MessageCircle } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig';
 
 export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = '' }) {
   const [step, setStep] = useState(1);
@@ -10,8 +11,9 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
     childAge: '6-8',
     email: '',
     phone: '',
-    interests: preselectedTrack ? [preselectedTrack] : ['Chess Mastery'],
-    mode: 'In-Studio (Physical)',
+    apartmentOrArea: '',
+    interests: preselectedTrack ? [preselectedTrack] : ['♟️ Chess Mastery', '🧊 Rubik’s Cube & Speedcubing'],
+    mode: 'Apartment / On-Site Batch (Bengaluru)',
     preferredDay: 'Saturday',
     preferredTime: '10:30 AM',
   });
@@ -29,6 +31,24 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
         return { ...prev, interests: [...prev.interests, item] };
       }
     });
+  };
+
+  const generateWhatsAppLink = () => {
+    const text = 
+`Hello Tejas! 👋
+I would like to book a Free Trial Session at BrainSpark for my child:
+
+• Child Name: ${formData.childName} (Age: ${formData.childAge} yrs)
+• Parent Name: ${formData.parentName}
+• Preferred Mode: ${formData.mode}
+• Location / Apartment: ${formData.apartmentOrArea || 'Bengaluru'}
+• Preferred Slot: ${formData.preferredDay} (${formData.preferredTime})
+• Disciplines of Interest: ${formData.interests.join(', ')}
+• Phone: ${formData.phone}
+
+Looking forward to connecting!`;
+
+    return `https://wa.me/${siteConfig.contact.rawPhone}?text=${encodeURIComponent(text)}`;
   };
 
   const handleNext = (e) => {
@@ -62,7 +82,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative bg-[#11100D] border border-neutral-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 text-white">
+      <div className="relative bg-[#11100D] border border-neutral-800 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 text-white max-h-[92vh] overflow-y-auto">
         
         {/* Close Button */}
         <button
@@ -77,7 +97,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
             {/* Header & Step Indicator */}
             <div className="space-y-2 mb-6">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-sand-400">
-                COMPLIMENTARY 45-MIN TRIAL
+                COMPLIMENTARY 45-MIN TRIAL • BENGALURU & ONLINE
               </span>
               <h3 className="text-2xl font-normal tracking-tight text-white">
                 Begin Your Child's Journey
@@ -95,7 +115,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
                 ))}
               </div>
               <div className="text-[11px] font-light text-neutral-400">
-                Step {step} of 3: {step === 1 ? 'Child & Age Group' : step === 2 ? 'Preferred Disciplines' : 'Parent Contact Details'}
+                Step {step} of 3: {step === 1 ? 'Child & Age Group' : step === 2 ? 'Preferred Disciplines & Format' : 'Parent Contact Details'}
               </div>
             </div>
 
@@ -109,7 +129,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Leo, Maya, Kabir"
+                    placeholder="e.g. Leo, Maya, Aarav"
                     value={formData.childName}
                     onChange={(e) => setFormData({ ...formData, childName: e.target.value })}
                     className="w-full px-4 py-3 bg-[#0E0D0B] border border-neutral-800 rounded-xl text-white text-sm focus:border-sand-400 focus:outline-none"
@@ -191,12 +211,15 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
                     Preferred Session Format
                   </label>
                   <div className="grid grid-cols-2 gap-2">
-                    {['In-Studio (Physical)', 'Live Interactive Online'].map((m) => (
+                    {[
+                      'Apartment / Community Batch (Bengaluru)',
+                      'Live Interactive Online Cohort'
+                    ].map((m) => (
                       <button
                         type="button"
                         key={m}
                         onClick={() => setFormData({ ...formData, mode: m })}
-                        className={`p-3 rounded-xl border text-xs font-medium transition-all ${
+                        className={`p-3 rounded-xl border text-xs font-medium text-left transition-all ${
                           formData.mode === m
                             ? 'bg-sand-400 text-noir-950 border-sand-400 font-semibold'
                             : 'bg-[#0E0D0B] border-neutral-800 text-neutral-300 hover:border-neutral-700'
@@ -223,7 +246,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
                     onClick={() => handleNext()}
                     className="px-8 py-3.5 bg-sand-400 hover:bg-sand-500 text-noir-950 font-medium text-sm rounded-full transition-all flex items-center gap-2"
                   >
-                    <span>Next: Schedule</span>
+                    <span>Next: Schedule & Details</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -250,7 +273,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
-                      Phone (WhatsApp)
+                      WhatsApp Phone Number
                     </label>
                     <input
                       type="tel"
@@ -264,14 +287,13 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
 
                   <div>
                     <label className="block text-xs font-medium text-neutral-300 uppercase tracking-wider mb-1.5">
-                      Email Address
+                      Apartment / Area (e.g. Whitefield, HSR, Indiranagar)
                     </label>
                     <input
-                      type="email"
-                      required
-                      placeholder="parent@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      type="text"
+                      placeholder="e.g. Prestige Shantiniketan / HSR"
+                      value={formData.apartmentOrArea}
+                      onChange={(e) => setFormData({ ...formData, apartmentOrArea: e.target.value })}
                       className="w-full px-4 py-2.5 bg-[#0E0D0B] border border-neutral-800 rounded-xl text-white text-sm focus:border-sand-400 focus:outline-none"
                     />
                   </div>
@@ -333,34 +355,50 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
             )}
           </div>
         ) : (
-          /* SUCCESS SCREEN */
-          <div className="text-center py-6 space-y-5 animate-scaleUp">
+          /* SUCCESS SCREEN WITH DIRECT WHATSAPP BUTTON */
+          <div className="text-center py-6 space-y-6 animate-scaleUp">
             <div className="w-14 h-14 rounded-full bg-sand-400/20 text-sand-400 flex items-center justify-center mx-auto text-2xl">
               ✓
             </div>
 
             <div className="space-y-1">
               <h3 className="text-2xl font-normal text-white">
-                Trial Session Confirmed
+                Trial Booking Received!
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-400 max-w-sm mx-auto font-light">
-                We're excited to welcome <strong>{formData.childName}</strong> for a 45-minute diagnostic on <strong>{formData.preferredDay} ({formData.preferredTime})</strong>.
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-sm mx-auto font-light leading-relaxed">
+                Thank you, <strong>{formData.parentName}</strong>! We have prepared a 45-minute baseline diagnostic session for <strong>{formData.childName}</strong>.
               </p>
             </div>
 
             <div className="bg-[#0E0D0B] p-4 rounded-2xl border border-neutral-800 text-left text-xs space-y-2 text-neutral-300">
               <div className="flex justify-between">
-                <span className="text-neutral-500">Child Age:</span>
-                <span className="text-white">{formData.childAge} Years</span>
+                <span className="text-neutral-500">Child:</span>
+                <span className="text-white font-medium">{formData.childName} ({formData.childAge} yrs)</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Session Mode:</span>
-                <span className="text-sand-400">{formData.mode}</span>
+                <span className="text-neutral-500">Format:</span>
+                <span className="text-sand-400 font-medium">{formData.mode}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-neutral-500">Contact:</span>
-                <span className="text-white">{formData.phone}</span>
+                <span className="text-neutral-500">Preferred Slot:</span>
+                <span className="text-white">{formData.preferredDay} at {formData.preferredTime}</span>
               </div>
+            </div>
+
+            {/* Direct WhatsApp Clickable Button */}
+            <div className="space-y-2 pt-2">
+              <a
+                href={generateWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-sm rounded-full flex items-center justify-center gap-2 shadow-lg transition-all"
+              >
+                <MessageCircle className="w-5 h-5 text-black" />
+                <span>Open WhatsApp & Connect with Tejas</span>
+              </a>
+              <p className="text-[11px] text-neutral-500 font-light">
+                Direct WhatsApp contact with Founder Tejas P ({siteConfig.contact.phone})
+              </p>
             </div>
 
             <button
@@ -369,7 +407,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
                 setStep(1);
                 onClose();
               }}
-              className="w-full py-3 bg-neutral-900 hover:bg-neutral-800 text-white font-medium text-xs rounded-full border border-neutral-800"
+              className="w-full py-2.5 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white font-medium text-xs rounded-full border border-neutral-800"
             >
               Return to Website
             </button>
