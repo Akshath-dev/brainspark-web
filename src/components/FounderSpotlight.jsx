@@ -10,11 +10,11 @@ export default function FounderSpotlight() {
           
           {/* Left Column: Portrait Photo in Rounded 3XL Frame */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden shadow-2xl bg-neutral-900 aspect-[4/5] sm:aspect-[1/1] lg:aspect-[4/5]">
+            <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden shadow-2xl bg-neutral-900 aspect-[4/5] sm:aspect-[1/1] lg:aspect-[4/5] border border-neutral-800">
               <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80"
+                src="/assets/tejas.jpg"
                 alt="Tejas P, Founder of BrainSpark"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
           </div>
