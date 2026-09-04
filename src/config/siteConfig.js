@@ -9,8 +9,8 @@ export const siteConfig = {
     location: "Bengaluru, Karnataka"
   },
   contact: {
-    phone: "+91 63612 32509",
-    rawPhone: "916361232509",
+    phone: "+91 6361 232 404",
+    rawPhone: "916361232404",
     email: "admissions@brainspark.academy",
     city: "Bengaluru",
     locationDetail: "Apartment & Community Cohorts in Bengaluru • Live Online Batches Nationwide",
