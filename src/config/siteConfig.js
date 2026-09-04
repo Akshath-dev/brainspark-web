@@ -19,45 +19,45 @@ export const siteConfig = {
   disciplines: [
     {
       id: "chess",
-      tag: "All Levels",
-      title: "Chess Mastery & Strategic Foresight",
+      tag: "Strategic Decision",
+      title: "Chess Mastery & Foresight",
       short: "Tactical calculation, opening principles, and emotional calm under time pressure.",
-      image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=1200&q=80"
     },
     {
       id: "juggling",
       tag: "Flow Agility",
-      title: "Juggling & Bi-Lateral Brain Sync",
+      title: "Juggling & Bi-Lateral Coordination",
       short: "Kinetic cascade training that synchronizes left and right brain hemispheres for peak focus.",
-      image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=1200&q=80"
     },
     {
       id: "cubing",
-      tag: "Spatial IQ",
+      tag: "3D Spatial IQ",
       title: "Rubik’s Cube & Speedcubing",
       short: "3D spatial rotation, algorithmic muscle memory, and systematic problem decomposition.",
-      image: "https://images.unsplash.com/photo-1591994843349-f415893b3a6b?auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1539628399213-d6aa89c93074?auto=format&fit=crop&w=1200&q=80"
     },
     {
       id: "puzzles",
-      tag: "Deduction",
+      tag: "Core Logic",
       title: "Logic Puzzles & Constraint Breakdown",
       short: "Non-verbal matrices, Einstein deduction grids, and spatial tangrams that build deductive reasoning.",
-      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=80"
     },
     {
       id: "sudoku",
       tag: "Systematic Logic",
       title: "Sudoku & Grid Elimination Systems",
       short: "Numerical intuition without arithmetic. Systematic proofs and process of elimination.",
-      image: "https://images.unsplash.com/photo-1580541832626-2a7131ee809f?auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1200&q=80"
     },
     {
       id: "memory",
       tag: "Recall",
       title: "Memory Palace & Focus Conditioning",
       short: "Visual chunking, Method of Loci, and distraction shields to expand working memory capacity.",
-      image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80"
+      image: "https://images.unsplash.com/photo-1516534775068-ba3e7458af70?auto=format&fit=crop&w=1200&q=80"
     }
   ],
   ageTracks: [
