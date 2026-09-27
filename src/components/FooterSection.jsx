@@ -2,12 +2,12 @@ import React from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Heart } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
-export default function FooterSection({ onOpenTrialModal }) {
+export default function FooterSection({ onOpenTrialModal, onOpenParentPortal }) {
   return (
     <footer id="contact" className="bg-[#060913] text-slate-400 pt-16 pb-12 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
-        {/* Main 5-Column Grid (Matching Image 1 Footer) */}
+        {/* Main 5-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           
           {/* Brand Col */}
@@ -57,7 +57,11 @@ export default function FooterSection({ onOpenTrialModal }) {
                   Book a Trial
                 </button>
               </li>
-              <li><a href="#achievements" className="hover:text-gold-400 transition-colors">Parent Portal</a></li>
+              <li>
+                <button onClick={onOpenParentPortal} className="hover:text-cyan-400 transition-colors text-left text-cyan-300 font-medium">
+                  Parent Portal Demo 📊
+                </button>
+              </li>
               <li><a href="#about" className="hover:text-gold-400 transition-colors">FAQs</a></li>
               <li><a href="#programs" className="hover:text-gold-400 transition-colors">Fees & Batches</a></li>
             </ul>

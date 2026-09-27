@@ -33,6 +33,7 @@ export default function App() {
       {/* Top Header Navigation (Image 1) */}
       <Navbar
         onOpenTrialModal={() => handleOpenTrial()}
+        onOpenParentPortal={() => setParentPortalOpen(true)}
       />
 
       {/* 1. Hero Section (Image 1) */}
@@ -58,11 +59,13 @@ export default function App() {
       {/* 5. How It Works - A Simple 5-Step Journey (Image 1) */}
       <HowItWorksJourney
         onOpenTrialModal={() => handleOpenTrial()}
+        onOpenParentPortal={() => setParentPortalOpen(true)}
       />
 
       {/* 6. Real Student Experience & Achievements & Testimonials (Image 1) */}
       <RealExperienceAchievements
         onOpenTrialModal={() => handleOpenTrial()}
+        onOpenParentPortal={() => setParentPortalOpen(true)}
       />
 
       {/* 7. Founder Spotlight - Tejas P */}
@@ -76,6 +79,7 @@ export default function App() {
       {/* 9. Full Footer (Image 1) */}
       <FooterSection
         onOpenTrialModal={() => handleOpenTrial()}
+        onOpenParentPortal={() => setParentPortalOpen(true)}
       />
 
       {/* Interactive Free Trial Booking Modal with WhatsApp */}
@@ -85,7 +89,7 @@ export default function App() {
         preselectedTrack={selectedTrackForTrial}
       />
 
-      {/* Interactive Parent Portal Demo Modal */}
+      {/* Interactive Parent Portal Demo Modal (6-Axis Cognitive Radar, Profiles, Badges) */}
       <ParentPortalModal
         isOpen={parentPortalOpen}
         onClose={() => setParentPortalOpen(false)}

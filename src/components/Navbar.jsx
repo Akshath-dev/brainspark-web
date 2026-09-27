@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Calendar } from 'lucide-react';
+import { Menu, X, Calendar, BarChart3, ShieldCheck } from 'lucide-react';
 
-export default function Navbar({ onOpenTrialModal }) {
+export default function Navbar({ onOpenTrialModal, onOpenParentPortal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -18,16 +18,22 @@ export default function Navbar({ onOpenTrialModal }) {
     { name: 'Programs', href: '#programs' },
     { name: 'About', href: '#about' },
     { name: 'Achievements', href: '#achievements' },
+    { name: 'Parent Portal 📊', onClick: onOpenParentPortal, highlight: true },
     { name: 'Events', href: '#events' },
-    { name: 'Blog', href: '#blog' },
     { name: 'Contact', href: '#contact' },
   ];
 
-  const handleNavClick = (e, href) => {
+  const handleNavClick = (e, link) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) target.scrollIntoView({ behavior: 'smooth' });
+    if (link.onClick) {
+      link.onClick();
+      return;
+    }
+    if (link.href) {
+      const target = document.querySelector(link.href);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -38,7 +44,7 @@ export default function Navbar({ onOpenTrialModal }) {
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         
-        {/* Brand Logo (Matching Image 1) */}
+        {/* Brand Logo */}
         <a href="#home" className="flex items-center gap-3 group">
           <img 
             src="/assets/logo.png" 
@@ -55,22 +61,34 @@ export default function Navbar({ onOpenTrialModal }) {
           </div>
         </a>
 
-        {/* Center Navigation Links (Matching Image 1) */}
-        <nav className="hidden lg:flex items-center gap-7">
+        {/* Center Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
             <a
               key={link.name}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-xs sm:text-sm font-medium text-slate-300 hover:text-gold-400 transition-colors duration-200"
+              href={link.href || '#'}
+              onClick={(e) => handleNavClick(e, link)}
+              className={`text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                link.highlight 
+                  ? 'text-cyan-400 hover:text-cyan-300 font-semibold px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20'
+                  : 'text-slate-300 hover:text-gold-400'
+              }`}
             >
               {link.name}
             </a>
           ))}
         </nav>
 
-        {/* Right Action Button (Gold "Book Free Trial" matching Image 1) */}
+        {/* Right Action Buttons */}
         <div className="hidden sm:flex items-center gap-3">
+          <button
+            onClick={onOpenParentPortal}
+            className="px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5"
+          >
+            <BarChart3 className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Parent Portal</span>
+          </button>
+
           <button
             onClick={() => onOpenTrialModal()}
             className="px-5 py-2.5 rounded-full bg-gold-400 hover:bg-gold-500 text-slate-950 font-bold text-xs sm:text-sm transition-all duration-200 shadow-md flex items-center gap-2 group hover:scale-[1.02] active:scale-[0.98]"
@@ -83,8 +101,15 @@ export default function Navbar({ onOpenTrialModal }) {
         {/* Mobile Hamburger Toggle */}
         <div className="flex items-center gap-2 sm:hidden">
           <button
+            onClick={onOpenParentPortal}
+            className="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-400 font-bold text-xs"
+          >
+            Portal
+          </button>
+
+          <button
             onClick={() => onOpenTrialModal()}
-            className="px-3.5 py-2 rounded-full bg-gold-400 text-slate-950 font-bold text-xs"
+            className="px-3 py-1.5 rounded-full bg-gold-400 text-slate-950 font-bold text-xs"
           >
             Trial
           </button>
@@ -106,14 +131,24 @@ export default function Navbar({ onOpenTrialModal }) {
           {navLinks.map((link) => (
             <a
               key={link.name}
-              href={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="block text-sm font-medium text-slate-200 hover:text-gold-400 py-1.5"
+              href={link.href || '#'}
+              onClick={(e) => handleNavClick(e, link)}
+              className="block text-sm font-medium text-slate-200 hover:text-gold-400 py-1.5 cursor-pointer"
             >
               {link.name}
             </a>
           ))}
-          <div className="pt-3 border-t border-slate-800">
+          <div className="pt-3 border-t border-slate-800 space-y-2">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenParentPortal();
+              }}
+              className="w-full py-2.5 bg-slate-900 border border-slate-700 text-cyan-300 font-semibold text-xs rounded-full text-center flex items-center justify-center gap-2"
+            >
+              <BarChart3 className="w-4 h-4" />
+              <span>Open Parent Portal Demo</span>
+            </button>
             <button
               onClick={() => {
                 setMobileMenuOpen(false);

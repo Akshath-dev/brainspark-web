@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Trophy, Award, Star, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Trophy, Award, Star, ArrowRight, ArrowLeft, BarChart3, ShieldCheck } from 'lucide-react';
 
-export default function RealExperienceAchievements({ onOpenTrialModal }) {
+export default function RealExperienceAchievements({ onOpenTrialModal, onOpenParentPortal }) {
   const [testimonialIdx, setTestimonialIdx] = useState(0);
 
   const testimonials = [
@@ -31,11 +31,12 @@ export default function RealExperienceAchievements({ onOpenTrialModal }) {
 
   return (
     <section id="achievements" className="py-20 sm:py-28 bg-[#FAF8F5] text-slate-900 border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
+        {/* Top 3-Column Grid (Matching Image 1) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
-          {/* Column 1: Real Student Experience (Matching Image 1) */}
+          {/* Column 1: Real Student Experience */}
           <div className="lg:col-span-4 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
@@ -85,7 +86,7 @@ export default function RealExperienceAchievements({ onOpenTrialModal }) {
             </div>
           </div>
 
-          {/* Column 2: Our Achievements (Matching Image 1) */}
+          {/* Column 2: Our Achievements */}
           <div className="lg:col-span-4 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
             <div className="space-y-4">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">
@@ -137,7 +138,7 @@ export default function RealExperienceAchievements({ onOpenTrialModal }) {
             </div>
           </div>
 
-          {/* Column 3: What Parents Say (Matching Image 1) */}
+          {/* Column 3: What Parents Say */}
           <div className="lg:col-span-4 bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -188,6 +189,37 @@ export default function RealExperienceAchievements({ onOpenTrialModal }) {
             </div>
           </div>
 
+        </div>
+
+        {/* High-Impact Interactive Parent Portal Callout Banner */}
+        <div className="p-6 sm:p-7 rounded-3xl bg-[#090D18] text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-slate-800 shadow-xl">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center flex-shrink-0">
+              <BarChart3 className="w-6 h-6 text-cyan-400" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  Interactive Parent Portal
+                </span>
+                <span className="text-xs text-slate-400">• Live Analytics</span>
+              </div>
+              <h4 className="text-lg sm:text-xl font-bold text-white mt-1">
+                Track 6-Axis Cognitive Radar, Chess Elo & Coach Feedback
+              </h4>
+              <p className="text-xs text-slate-300 font-light mt-0.5">
+                Experience the exact live portal BrainSpark parents use to follow weekly skill progress.
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={onOpenParentPortal}
+            className="w-full md:w-auto px-6 py-3 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm rounded-full transition-all flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 flex-shrink-0"
+          >
+            <span>Launch Live Portal Demo</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
 
       </div>
