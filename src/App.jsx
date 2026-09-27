@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import AboutUsSection from './components/AboutUsSection';
-import DisciplinesSection from './components/DisciplinesSection';
+import WhatIsBrainSpark from './components/WhatIsBrainSpark';
+import ProgramsShowcase from './components/ProgramsShowcase';
+import AgeStages from './components/AgeStages';
+import HowItWorksJourney from './components/HowItWorksJourney';
+import RealExperienceAchievements from './components/RealExperienceAchievements';
 import FounderSpotlight from './components/FounderSpotlight';
-import EventsSection from './components/EventsSection';
-import TestimonialSlider from './components/TestimonialSlider';
-import BlogSection from './components/BlogSection';
-import CallToActionSection from './components/CallToActionSection';
-import Footer from './components/Footer';
+import UpcomingEventsCTA from './components/UpcomingEventsCTA';
+import FooterSection from './components/FooterSection';
 import TrialBookingModal from './components/TrialBookingModal';
 import ParentPortalModal from './components/ParentPortalModal';
 
@@ -28,54 +28,57 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E0D0B] text-neutral-900 selection:bg-sand-400 selection:text-noir-950 font-sans">
+    <div className="min-h-screen bg-[#080C16] text-slate-100 selection:bg-gold-400 selection:text-slate-950 font-sans">
       
-      {/* Top Header Navigation */}
+      {/* Top Header Navigation (Image 1) */}
       <Navbar
         onOpenTrialModal={() => handleOpenTrial()}
-        onOpenParentPortal={() => setParentPortalOpen(true)}
       />
 
-      {/* 1. Cinematic Hero Section (Screenshot 1) */}
+      {/* 1. Hero Section (Image 1) */}
       <Hero
         onOpenTrialModal={() => handleOpenTrial()}
       />
 
-      {/* 2. About Us Split Section (Screenshot 2 & 3) */}
-      <AboutUsSection
+      {/* 2. What is BrainSpark? - More Than Just Brain Games (Image 1) */}
+      <WhatIsBrainSpark
         onOpenTrialModal={() => handleOpenTrial()}
       />
 
-      {/* 3. Our Classes / Disciplines Grid (Screenshot 3 & 4) */}
-      <DisciplinesSection
+      {/* 3. Explore Our Programs - Discover. Practice. Improve. (Image 1) */}
+      <ProgramsShowcase
         onOpenTrialModal={(name) => handleOpenTrial(name)}
       />
 
-      {/* 4. Founder / Coach Philosophy Spotlight (Screenshot 5) */}
+      {/* 4. Choose Your Child's Journey - Programs for Every Stage (Image 1) */}
+      <AgeStages
+        onOpenTrialModal={(name) => handleOpenTrial(name)}
+      />
+
+      {/* 5. How It Works - A Simple 5-Step Journey (Image 1) */}
+      <HowItWorksJourney
+        onOpenTrialModal={() => handleOpenTrial()}
+      />
+
+      {/* 6. Real Student Experience & Achievements & Testimonials (Image 1) */}
+      <RealExperienceAchievements
+        onOpenTrialModal={() => handleOpenTrial()}
+      />
+
+      {/* 7. Founder Spotlight - Tejas P */}
       <FounderSpotlight />
 
-      {/* 5. Upcoming Events & Workshops (Screenshot 6 & 7) */}
-      <EventsSection
+      {/* 8. Upcoming Events & Final Spark CTA (Image 1) */}
+      <UpcomingEventsCTA
         onOpenTrialModal={(name) => handleOpenTrial(name)}
       />
 
-      {/* 6. Stories Behind the Moves / Testimonials (Screenshot 8) */}
-      <TestimonialSlider />
-
-      {/* 7. Cognitive Journal & Insights (Screenshot 9) */}
-      <BlogSection />
-
-      {/* 8. Call to Action with Arched Frames (Screenshot 10) */}
-      <CallToActionSection
+      {/* 9. Full Footer (Image 1) */}
+      <FooterSection
         onOpenTrialModal={() => handleOpenTrial()}
       />
 
-      {/* 9. Minimalist Footer (Screenshot 10) */}
-      <Footer
-        onOpenTrialModal={() => handleOpenTrial()}
-      />
-
-      {/* Interactive Free Trial Booking Modal */}
+      {/* Interactive Free Trial Booking Modal with WhatsApp */}
       <TrialBookingModal
         isOpen={trialModalOpen}
         onClose={handleCloseTrial}
