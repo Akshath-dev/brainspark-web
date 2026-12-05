@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, RotateCcw, Lightbulb, Star } from 'lucide-react';
 import Dialog from './Dialog';
 import { ActivityArt, Spark, StarShape } from './Illustrations';
+import CubeShiftGame from './CubeShiftGame';
+import RhythmRelayGame from './RhythmRelayGame';
 
 const symbols = [
   { icon: '🌻', name: 'sunflower' }, { icon: '🐝', name: 'bee' }, { icon: '🍓', name: 'strawberry' },
@@ -156,7 +158,16 @@ function KnightGame({ onComplete }) {
   </>;
 }
 
+const gameComponents = {
+  memory: MemoryGame,
+  patterns: PatternGame,
+  chess: KnightGame,
+  'cube-shift': CubeShiftGame,
+  'rhythm-relay': RhythmRelayGame,
+};
+
 export default function GameDialog({ game, age, onClose, onComplete }) {
+  const Game = gameComponents[game.id];
   const [started, setStarted] = useState(false);
   const [won, setWon] = useState(false);
   const [version, setVersion] = useState(0);
@@ -170,9 +181,9 @@ export default function GameDialog({ game, age, onClose, onComplete }) {
   const replay = () => { awarded.current = false; setWon(false); setVersion(value => value + 1); };
   return <Dialog title={game.title} onClose={onClose} wide>
     <div className={`bs-game-content bs-game-${game.id}`}>
-      {!started ? <div className="bs-game-intro"><div className={`bs-game-intro-art bs-${game.color}`}><ActivityArt type={game.id === 'patterns' ? 'puzzle' : game.id}/></div><span className="bs-eyebrow">{game.skill} · {game.age} · {game.minutes}</span><h3>Ready for a little adventure?</h3><p>{game.id === 'memory' ? 'Turn over two cards at a time. Find the matching pictures to make a pair. Find them all to collect a star!' : game.id === 'patterns' ? 'Look at the row of shapes, then choose the shape that comes next. Solve three patterns to collect a star!' : 'Our knight hops in an L shape: two squares, then one sideways. Choose a star it can reach. Solve three boards to collect a star!'}</p><button className="bs-button bs-button-purple" onClick={() => setStarted(true)}>Let’s play<ArrowRight size={19}/></button><small>No timer. No rush. Just give it a go.</small></div>
+      {!started ? <div className="bs-game-intro"><div className={`bs-game-intro-art bs-${game.color}`}><ActivityArt type={game.icon}/></div><span className="bs-eyebrow">{game.skill} · {game.age} · {game.minutes}</span><h3>Ready for a little adventure?</h3><p>{game.instructions}</p><button className="bs-button bs-button-purple" onClick={() => setStarted(true)}>Let’s play<ArrowRight size={19}/></button><small>Play at your own pace.</small></div>
       : won ? <div className="bs-game-win" role="status"><StarShape className="bs-win-star"/><Spark className="bs-win-spark"/><h3>Look what you figured out!</h3><p>You’ve collected this game’s star.<br/>Your curiosity deserves a little celebration.</p><div className="bs-game-win-actions"><button ref={replayButton} className="bs-button bs-button-purple" onClick={replay}><RotateCcw size={18}/>Play again</button><button className="bs-button bs-button-white" onClick={onClose}>Choose another game</button></div><small>Stars celebrate play during this visit.</small></div>
-      : <div key={version}>{game.id === 'memory' ? <MemoryGame age={age} onComplete={complete}/> : game.id === 'patterns' ? <PatternGame age={age} onComplete={complete}/> : <KnightGame onComplete={complete}/>}</div>}
+      : <Game key={version} age={age} onComplete={complete}/>}
       <div className="bs-game-footer"><Star size={15}/><span>A little practice, a little discovery. Every try counts.</span></div>
     </div>
   </Dialog>;

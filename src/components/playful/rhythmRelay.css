@@ -1,0 +1,101 @@
+.bs-rhythm .bs-game-prompt {
+  margin-top: 0;
+}
+
+.bs-rhythm-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 12px 8px;
+  list-style: none;
+  background: #f5effb;
+  border: 1px solid #daccea;
+  border-radius: 16px;
+}
+
+.bs-rhythm-left { --rhythm-tile: #e4f3e9; --rhythm-border: #84b29b; }
+.bs-rhythm-right { --rhythm-tile: #ffe6db; --rhythm-border: #cf9885; }
+.bs-rhythm-clap { --rhythm-tile: #ffefc8; --rhythm-border: #c0a061; }
+.bs-rhythm-hidden { --rhythm-tile: #fffdf6; --rhythm-border: #b8a6d1; }
+
+.bs-rhythm-beat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  flex: 0 1 58px;
+  min-width: 42px;
+  min-height: 68px;
+  padding: 4px;
+  border: 1px solid var(--rhythm-border);
+  border-radius: 11px;
+  background: var(--rhythm-tile);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.bs-rhythm-index {
+  color: var(--bs-muted);
+  font-size: 10px;
+}
+
+.bs-rhythm-hidden { border-style: dashed; }
+.bs-rhythm-hidden[aria-current] { border: 2px solid var(--bs-purple); }
+.bs-rhythm-question { font-size: 20px; line-height: 1.25; }
+
+.bs-rhythm-instruction {
+  margin: 17px 0 14px;
+  font-size: 13px;
+  color: var(--bs-muted);
+}
+
+.bs-rhythm-controls {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.bs-rhythm-move {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 122px;
+  min-height: 49px;
+  padding: 6px;
+  border: 1px solid var(--rhythm-border);
+  border-radius: 12px;
+  background: var(--rhythm-tile);
+  color: var(--bs-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.bs-rhythm-move:hover {
+  border-color: var(--bs-purple);
+  box-shadow: inset 0 0 0 1px var(--bs-purple);
+}
+
+.bs-rhythm .bs-game-feedback {
+  min-height: 22px;
+  margin: 14px auto 7px;
+}
+
+@media (max-width: 540px) {
+  .bs-rhythm-sequence {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 56px));
+  }
+
+  .bs-rhythm-beat {
+    min-width: 0;
+  }
+}

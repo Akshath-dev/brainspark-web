@@ -1,0 +1,241 @@
+.bs-brand {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 168px;
+}
+
+.bs-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bs-brand small {
+  align-self: flex-start;
+  margin: -2px 0 0 26%;
+  color: var(--bs-ink);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.bs-founder-profile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  min-height: 260px;
+  width: min(100%, 265px);
+  padding: 30px 18px;
+  margin: auto;
+  background: #f2eafa;
+  border: 1.5px solid #d7c6e9;
+  border-radius: 26px;
+  box-shadow: 5px 6px 0 #e9ddf4;
+  text-align: center;
+}
+
+.bs-founder-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  aspect-ratio: 1;
+  border-radius: 35%;
+  background: var(--bs-ink);
+  color: #fffdf6;
+  font-size: 42px;
+  font-weight: 1000;
+  letter-spacing: -.04em;
+  transform: rotate(-5deg);
+}
+
+.bs-founder-avatar-star {
+  position: absolute;
+  top: -13px;
+  right: -17px;
+  width: 42px;
+  height: 42px;
+  transform: rotate(17deg);
+}
+
+.bs-founder-profile .bs-founder-name {
+  margin: 0;
+}
+
+.bs-skill-map {
+  --branch-line: #ae93d0;
+  padding: 16px 14px;
+  border: 1px solid #e2d6ee;
+  border-radius: 18px;
+  background: #faf5ff;
+}
+
+.bs-program-detail .bs-skill-map > h3 {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.bs-skill-map-hub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 102px;
+  height: 70px;
+  margin: 0 auto 30px;
+  border: 1px solid #d0bfe3;
+  border-radius: 16px;
+}
+
+.bs-skill-map-hub svg {
+  width: 90px;
+  height: 59px;
+}
+
+.bs-skill-map-hub::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 16px;
+  border-left: 1.5px solid var(--branch-line);
+}
+
+.bs-skill-map-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.bs-skill-map-branch {
+  position: relative;
+  padding: 12px;
+  border: 1px solid #ddd0e9;
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+.bs-skill-map-branch::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 16px;
+  border-left: 1.5px solid var(--branch-line);
+}
+
+.bs-skill-map-branch::after {
+  content: '';
+  position: absolute;
+  top: -17px;
+  left: -7px;
+  right: -7px;
+  border-top: 1.5px solid var(--branch-line);
+}
+
+.bs-skill-map-branch:first-child::after {
+  left: 50%;
+}
+
+.bs-skill-map-branch:last-child::after {
+  right: 50%;
+}
+
+.bs-skill-map-branch dt {
+  font-size: 13px;
+  font-weight: 1000;
+  line-height: 1.35;
+}
+
+.bs-skill-map-branch dd {
+  margin: 5px 0 0;
+  color: var(--bs-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 920px) {
+  .bs-brand {
+    width: 145px;
+  }
+
+  .bs-brand small {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 700px) {
+  .bs-founder-profile {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    min-height: 0;
+    max-width: 420px;
+    padding: 22px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .bs-founder-avatar {
+    width: 62px;
+    font-size: 26px;
+  }
+
+  .bs-founder-avatar-star {
+    top: -8px;
+    right: -9px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bs-program-detail .bs-skill-map > h3 {
+    text-align: left;
+  }
+
+  .bs-skill-map-hub {
+    width: 68px;
+    height: 50px;
+    margin: 0 0 14px;
+  }
+
+  .bs-skill-map-hub svg {
+    width: 58px;
+    height: 43px;
+  }
+
+  .bs-skill-map-hub::after {
+    left: 15px;
+    height: 15px;
+  }
+
+  .bs-skill-map-branches {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-left: 16px;
+    padding-left: 14px;
+    border-left: 1.5px solid var(--branch-line);
+  }
+
+  .bs-skill-map-branch::before {
+    top: 20px;
+    bottom: auto;
+    left: -16px;
+    width: 15px;
+    height: 0;
+    border-top: 1.5px solid var(--branch-line);
+    border-left: 0;
+  }
+
+  .bs-skill-map-branch::after {
+    content: none;
+  }
+}

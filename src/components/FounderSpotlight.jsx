@@ -8,14 +8,9 @@ export default function FounderSpotlight() {
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Left Column: Portrait Photo in Rounded 3XL Frame */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl sm:rounded-4xl overflow-hidden shadow-2xl bg-neutral-900 aspect-[4/5] sm:aspect-[1/1] lg:aspect-[4/5] border border-neutral-800">
-              <img
-                src="/assets/tejas.jpg"
-                alt="Tejas P, Founder of BrainSpark"
-                className="w-full h-full object-cover object-top"
-              />
+            <div aria-hidden="true" className="grid place-items-center rounded-3xl aspect-square bg-neutral-900 border border-neutral-800 text-6xl font-bold text-sand-400">
+              {siteConfig.founder.name.split(' ').map(part => part[0]).join('')}
             </div>
           </div>
 
