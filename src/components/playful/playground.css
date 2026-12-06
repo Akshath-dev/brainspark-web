@@ -22,6 +22,52 @@
   text-transform: uppercase;
 }
 
+.bs-pill-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.bs-pill-picker button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid #dfd5e8;
+  border-radius: 30px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .18s;
+}
+
+.bs-pill-picker button:hover {
+  background: #eee5f7;
+}
+
+.bs-pill-picker button[aria-pressed="true"] {
+  border-color: var(--bs-ink);
+  background: var(--bs-ink);
+  color: white;
+}
+
+.bs-game-toolbar {
+  margin: 26px 0;
+}
+
+.bs-game-levels {
+  margin-bottom: 20px;
+}
+
+.bs-game-levels > span {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.bs-game-levels .bs-pill-picker {
+  justify-content: center;
+}
+
 .bs-founder-profile {
   display: grid;
   justify-items: center;
@@ -67,96 +113,103 @@
 }
 
 .bs-skill-map {
-  --branch-line: #ae93d0;
-  padding: 16px 14px;
+  padding: 19px 16px 18px;
   border: 1px solid #e2d6ee;
-  border-radius: 18px;
-  background: #faf5ff;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, #eee2fb 0%, #faf5ff 68%);
 }
 
 .bs-program-detail .bs-skill-map > h3 {
-  margin: 0 0 12px;
+  margin: 0 0 15px;
   text-align: center;
   font-size: 20px;
 }
 
-.bs-skill-map-hub {
+.bs-skill-map-diagram {
   position: relative;
+  isolation: isolate;
+}
+
+.bs-skill-map-spokes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bs-skill-map-spokes path {
+  fill: none;
+  stroke: #9575bf;
+  stroke-width: 1.75px;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bs-skill-map-hub {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
   display: grid;
   place-items: center;
-  width: 102px;
-  height: 70px;
-  margin: 0 auto 30px;
-  border: 1px solid #d0bfe3;
-  border-radius: 16px;
+  width: clamp(64px, 18vw, 134px);
+  aspect-ratio: 1;
+  border: 1.5px solid #c2afd9;
+  border-radius: 32%;
+  box-shadow: 0 0 0 5px #fffdf9, 0 0 0 6px #e0d2ee;
+  transform: translate(-50%, -50%) rotate(-7deg);
 }
 
 .bs-skill-map-hub svg {
-  width: 90px;
-  height: 59px;
+  width: 100%;
+  height: auto;
+  transform: rotate(7deg) scale(1.06);
 }
 
-.bs-skill-map-hub::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  height: 16px;
-  border-left: 1.5px solid var(--branch-line);
-}
-
-.bs-skill-map-branches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+.bs-program-detail .bs-skill-map-nodes {
+  position: relative;
+  z-index: 2;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(68px, 1fr));
+  gap: 11px 0;
   margin: 0;
 }
 
-.bs-skill-map-branch {
-  position: relative;
-  padding: 12px;
+.bs-program-detail .bs-skill-map-node {
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 5px;
   border: 1px solid #ddd0e9;
-  border-radius: 12px;
+  border-radius: 15px;
   background: #fffdf9;
+  box-shadow: 0 2px 0 #e9dcf3;
+  text-align: center;
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 900;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
-.bs-skill-map-branch::before {
-  content: '';
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  height: 16px;
-  border-left: 1.5px solid var(--branch-line);
+.bs-skill-map-node:nth-child(odd) {
+  grid-column: 1;
 }
 
-.bs-skill-map-branch::after {
-  content: '';
-  position: absolute;
-  top: -17px;
-  left: -7px;
-  right: -7px;
-  border-top: 1.5px solid var(--branch-line);
+.bs-skill-map-node:nth-child(even) {
+  grid-column: 3;
 }
 
-.bs-skill-map-branch:first-child::after {
-  left: 50%;
-}
-
-.bs-skill-map-branch:last-child::after {
-  right: 50%;
-}
-
-.bs-skill-map-branch dt {
-  font-size: 13px;
-  font-weight: 1000;
-  line-height: 1.35;
-}
-
-.bs-skill-map-branch dd {
-  margin: 5px 0 0;
-  color: var(--bs-muted);
-  font-size: 12px;
-  line-height: 1.5;
+.bs-skill-map-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: #f0e7fb;
+  color: var(--bs-purple);
 }
 
 @media (max-width: 920px) {
@@ -170,6 +223,14 @@
 }
 
 @media (max-width: 700px) {
+  .bs-pill-picker button {
+    padding-inline: 12px;
+  }
+
+  .bs-game-toolbar {
+    margin-top: 20px;
+  }
+
   .bs-founder-profile {
     grid-template-columns: auto 1fr;
     justify-items: start;
@@ -197,45 +258,11 @@
 }
 
 @media (max-width: 560px) {
-  .bs-program-detail .bs-skill-map > h3 {
-    text-align: left;
+  .bs-skill-map {
+    padding-inline: 9px;
   }
 
   .bs-skill-map-hub {
-    width: 68px;
-    height: 50px;
-    margin: 0 0 14px;
-  }
-
-  .bs-skill-map-hub svg {
-    width: 58px;
-    height: 43px;
-  }
-
-  .bs-skill-map-hub::after {
-    left: 15px;
-    height: 15px;
-  }
-
-  .bs-skill-map-branches {
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-left: 16px;
-    padding-left: 14px;
-    border-left: 1.5px solid var(--branch-line);
-  }
-
-  .bs-skill-map-branch::before {
-    top: 20px;
-    bottom: auto;
-    left: -16px;
-    width: 15px;
-    height: 0;
-    border-top: 1.5px solid var(--branch-line);
-    border-left: 0;
-  }
-
-  .bs-skill-map-branch::after {
-    content: none;
+    box-shadow: 0 0 0 3px #fffdf9, 0 0 0 4px #e0d2ee;
   }
 }

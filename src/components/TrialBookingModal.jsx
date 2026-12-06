@@ -35,7 +35,7 @@ export default function TrialBookingModal({ isOpen, onClose, preselectedTrack = 
 
   const generateWhatsAppLink = () => {
     const text = 
-`Hello Tejas! 👋
+`Hello ${siteConfig.founder.name}! 👋
 I would like to book a Free Trial Session at BrainSpark for my child:
 
 • Child Name: ${formData.childName} (Age: ${formData.childAge} yrs)
@@ -394,10 +394,10 @@ Looking forward to connecting!`;
                 className="w-full py-3.5 bg-[#25D366] hover:bg-[#20bd5a] text-black font-semibold text-sm rounded-full flex items-center justify-center gap-2 shadow-lg transition-all"
               >
                 <MessageCircle className="w-5 h-5 text-black" />
-                <span>Open WhatsApp & Connect with Tejas</span>
+                <span>Open WhatsApp &amp; Connect with {siteConfig.founder.name}</span>
               </a>
               <p className="text-[11px] text-neutral-500 font-light">
-                Direct WhatsApp contact with Founder Tejas P ({siteConfig.contact.phone})
+                Direct WhatsApp contact with Founder {siteConfig.founder.name} ({siteConfig.contact.phone})
               </p>
             </div>
 

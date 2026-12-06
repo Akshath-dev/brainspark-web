@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Gamepad2, Heart, MapPin, Menu, MessageCircle, Play, Sparkles, Star, Users, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Clock3, Gamepad2, Heart, MapPin, Menu, MessageCircle, Play, Sparkles, Star, Users, X } from 'lucide-react';
 import { siteConfig } from '../../config/siteConfig';
 import { games, programs, faqs } from './content';
 import { ActivityArt, HeroWorld, Spark, StarShape } from './Illustrations';
@@ -21,7 +21,6 @@ function BrandLink({ onClick }) {
 
 export default function Playground() {
   const [menu, setMenu] = useState(false);
-  const [age, setAge] = useState('All ages');
   const [skill, setSkill] = useState('All games');
   const [activeGame, setActiveGame] = useState(null);
   const [completed, setCompleted] = useState([]);
@@ -35,7 +34,7 @@ export default function Playground() {
   const completeGame = useCallback(id => setCompleted(value => value.includes(id) ? value : [...value, id]), []);
   const openBooking = (name = '') => { setMenu(false); setProgram(null); setBooking({ program: name }); };
   const jump = () => setMenu(false);
-  const filtered = games.filter(game => (skill === 'All games' || game.skill === skill) && (age !== '4–6' || game.id !== 'chess'));
+  const filtered = skill === 'All games' ? games : games.filter(game => game.skill === skill);
   return <div className="bs-app">
     <div id="bs-page">
       <a className="bs-skip-link" href="#main">Skip to the fun</a>
@@ -55,9 +54,10 @@ export default function Playground() {
         </section>
         <section id="games" className="bs-games-section bs-section">
           <div className="bs-container"><div className="bs-section-heading"><div><span className="bs-eyebrow">PICK A GAME. FIND YOUR SPARK.</span><h2>Ready, set, <span className="bs-text-purple">let’s play!</span><span className="bs-heading-doodle" aria-hidden="true">✧</span></h2><p>Try a quick game or take on a multi-round challenge.</p></div><div className="bs-star-counter" aria-live="polite"><StarShape/><div><strong>{completed.length} / {games.length} stars</strong><span>collected this visit</span></div></div></div>
-            <div className="bs-game-toolbar"><div className="bs-age-picker" role="group" aria-label="Choose game age group">{['All ages', '4–6', '7–9', '10+'].map(item => <button key={item} aria-pressed={age === item} className={age === item ? 'is-active' : ''} onClick={() => setAge(item)}>{item === 'All ages' ? item : `Ages ${item}`}</button>)}</div><label className="bs-skill-select">Explore<select aria-label="Filter games by skill" value={skill} onChange={event => setSkill(event.target.value)}>{gameSkills.map(item => <option key={item}>{item}</option>)}</select><ChevronDown size={15}/></label></div>
+            <div className="bs-game-toolbar bs-pill-picker" role="group" aria-label="Explore games by skill">
+              {gameSkills.map(item => <button key={item} type="button" aria-pressed={skill === item} onClick={() => setSkill(item)}>{item}</button>)}
+            </div>
             <div className="bs-game-grid">{filtered.map(game => <article className={`bs-game-card bs-${game.color}`} key={game.id}><div className="bs-game-art"><span className="bs-game-age">{game.age}</span>{completed.includes(game.id) && <span className="bs-earned"><Star size={16} fill="currentColor" aria-hidden="true"/><span className="sr-only">Star collected</span></span>}<ActivityArt type={game.icon}/><span className="bs-art-caption">{game.tag}</span></div><div className="bs-game-card-body"><div className="bs-game-meta"><span>{game.skill}</span><span><Clock3 size={13}/>{game.minutes}</span></div><h3>{game.title}</h3><p>{game.description}</p><button className="bs-game-play" onClick={() => setActiveGame(game)}>Let’s play<ArrowRight size={20}/></button></div></article>)}</div>
-            {!filtered.length && <div className="bs-empty-state"><Spark/><h3>A little more to explore!</h3><p>Try another skill or age group to find a game.</p><button className="bs-button bs-button-purple" onClick={() => { setAge('All ages'); setSkill('All games'); }}>Show all games</button></div>}
             <p className="bs-games-footnote"><Heart size={15}/>No countdowns, no pressure. Just a lovely place to practise. <span>Grown-ups, join in with younger explorers!</span></p>
           </div>
         </section>
@@ -76,7 +76,7 @@ export default function Playground() {
       </main>
       <footer id="contact" className="bs-footer"><div className="bs-container bs-footer-top"><div><BrandLink/><p>Playful learning for curious little minds.</p></div><div><strong>Let’s explore</strong><a href="#games">Free games</a><a href="#programs">Our classes</a><a href="#about">Our story</a></div><div><strong>For grown-ups</strong><a href="#parents">How it works</a><a href="#questions">Your questions</a><button onClick={() => openBooking()}>Request a free trial</button></div><div><strong>Say hello</strong><a href={`tel:+${siteConfig.contact.rawPhone}`}>{siteConfig.contact.phone}</a><span>Bengaluru & live online</span><a href={`https://wa.me/${siteConfig.contact.rawPhone}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp<ArrowUpRight size={14}/></a></div></div><div className="bs-container bs-footer-bottom"><span>© {new Date().getFullYear()} BrainSpark. Made with curiosity.</span><div><button onClick={() => setInfo('play')}>About your play</button><button onClick={() => setInfo('contact')}>Contact & privacy enquiries</button></div></div></footer>
     </div>
-    {activeGame && <GameDialog game={activeGame} age={age} onClose={closeGame} onComplete={completeGame}/>}
+    {activeGame && <GameDialog game={activeGame} onClose={closeGame} onComplete={completeGame}/>}
     {program && <ProgramDetails program={program} onClose={closeProgram} onTrial={openBooking}/>}
     {booking && <ParentBooking initialProgram={booking.program} onClose={closeBooking}/>}
     {info && <Dialog title={info === 'play' ? 'A little about your play' : 'Contact & privacy enquiries'} onClose={closeInfo}><div className="bs-info-body">{info === 'play' ? <><p>The starter games run in your browser without an account. Your game progress and collected stars last for this visit and reset when the page reloads.</p><p>These activities are for fun and practice. Stars are celebrations of completing a game, not measurements of intelligence or development.</p><p>The starter games have no ads, chat or public leaderboards.</p></> : <><p>For questions about BrainSpark or how your information is handled, contact our team at <a href={`tel:+${siteConfig.contact.rawPhone}`}>{siteConfig.contact.phone}</a>.</p><p>The trial form does not submit or store your details on a BrainSpark server. When you choose to open WhatsApp, your request is included in the WhatsApp link. You decide whether to send it there.</p><p>This page loads its fonts from Google Fonts. Your hosting and messaging providers may process connection information under their own policies.</p><p>This information explains this page’s current behaviour. Please contact BrainSpark for its full business privacy and enrolment terms.</p></>}</div></Dialog>}

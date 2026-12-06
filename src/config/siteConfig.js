@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "Train Young Minds. Build Future Thinkers.",
   subTagline: "Ignite Young Minds",
   founder: {
-    name: "Tejas P",
+    name: "Sangam",
     role: "Founder & Chief Cognitive Strategist",
     bio: "Passionate about empowering young minds through strategic play, tactile neuroplasticity drills, and structured analytical problem-solving.",
     location: "Bengaluru, Karnataka"

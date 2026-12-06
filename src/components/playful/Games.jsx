@@ -166,8 +166,15 @@ const gameComponents = {
   'rhythm-relay': RhythmRelayGame,
 };
 
-export default function GameDialog({ game, age, onClose, onComplete }) {
+const difficultyLevels = [
+  ['Starter', '4–6'],
+  ['Intermediate', '7–9'],
+  ['Challenge', '10+'],
+];
+
+export default function GameDialog({ game, onClose, onComplete }) {
   const Game = gameComponents[game.id];
+  const [difficultyAge, setDifficultyAge] = useState(difficultyLevels[0][1]);
   const [started, setStarted] = useState(false);
   const [won, setWon] = useState(false);
   const [version, setVersion] = useState(0);
@@ -181,9 +188,22 @@ export default function GameDialog({ game, age, onClose, onComplete }) {
   const replay = () => { awarded.current = false; setWon(false); setVersion(value => value + 1); };
   return <Dialog title={game.title} onClose={onClose} wide>
     <div className={`bs-game-content bs-game-${game.id}`}>
-      {!started ? <div className="bs-game-intro"><div className={`bs-game-intro-art bs-${game.color}`}><ActivityArt type={game.icon}/></div><span className="bs-eyebrow">{game.skill} · {game.age} · {game.minutes}</span><h3>Ready for a little adventure?</h3><p>{game.instructions}</p><button className="bs-button bs-button-purple" onClick={() => setStarted(true)}>Let’s play<ArrowRight size={19}/></button><small>Play at your own pace.</small></div>
+      {!started ? <div className="bs-game-intro">
+        <div className={`bs-game-intro-art bs-${game.color}`}><ActivityArt type={game.icon}/></div>
+        <span className="bs-eyebrow">{game.skill} · {game.age} · {game.minutes}</span>
+        <h3>Ready for a little adventure?</h3>
+        <p>{game.instructions}</p>
+        {game.hasDifficulty && <div className="bs-game-levels" role="group" aria-labelledby="bs-game-level-label">
+          <span id="bs-game-level-label">Difficulty</span>
+          <div className="bs-pill-picker">
+            {difficultyLevels.map(([label, age]) => <button key={label} type="button" aria-pressed={difficultyAge === age} onClick={() => setDifficultyAge(age)}>{label}</button>)}
+          </div>
+        </div>}
+        <button className="bs-button bs-button-purple" onClick={() => setStarted(true)}>Let’s play<ArrowRight size={19}/></button>
+        <small>Play at your own pace.</small>
+      </div>
       : won ? <div className="bs-game-win" role="status"><StarShape className="bs-win-star"/><Spark className="bs-win-spark"/><h3>Look what you figured out!</h3><p>You’ve collected this game’s star.<br/>Your curiosity deserves a little celebration.</p><div className="bs-game-win-actions"><button ref={replayButton} className="bs-button bs-button-purple" onClick={replay}><RotateCcw size={18}/>Play again</button><button className="bs-button bs-button-white" onClick={onClose}>Choose another game</button></div><small>Stars celebrate play during this visit.</small></div>
-      : <Game key={version} age={age} onComplete={complete}/>}
+      : <Game key={version} age={difficultyAge} onComplete={complete}/>}
       <div className="bs-game-footer"><Star size={15}/><span>A little practice, a little discovery. Every try counts.</span></div>
     </div>
   </Dialog>;
